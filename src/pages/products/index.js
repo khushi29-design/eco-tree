@@ -8,14 +8,13 @@ import Seo from "@/components/Seo";
 import PageHero from "@/components/PageHero";
 import ProductCard from "@/components/ProductCard";
 import { IconSearch } from "@/components/Icons";
-import { Reveal } from "@/components/Reveal";
 import CtaBand from "@/sections/CtaBand";
 import { products, categories } from "@/data/products";
 import { pageSeo, SITE_URL } from "@/data/seo";
 import { breadcrumbSchema } from "@/utils/schema";
 import { whatsappLink } from "@/utils/links";
 
-const crumbs = [{ label: "Home", href: "/" }, { label: "Products Catalogue", href: "/products/" }];
+const crumbs = [{ label: "Home", href: "/" }, { label: "Products", href: "/products/" }];
 
 const itemList = {
   "@context": "https://schema.org", "@type": "ItemList", name: "EcoTree Logics Products & Eco Catalogue",
@@ -30,7 +29,7 @@ export default function Products() {
   useEffect(() => {
     if (!router.isReady) return;
     const c = router.query.category;
-    if (c && categories.some((x) => x.id === c)) setCat(c);
+    setCat(c && categories.some((x) => x.id === c) ? c : "all");
   }, [router.isReady, router.query.category]);
 
   const choose = (id) => {
@@ -51,29 +50,29 @@ export default function Products() {
   return (
     <>
       <Seo title={pageSeo.products.title} description={pageSeo.products.description} path="/products/" schema={[breadcrumbSchema(crumbs), itemList]} />
-      <PageHero crumbs={crumbs} short eyebrow="Products & Eco Catalogue" title="Small swaps that carry a big message"
-        intro="Everyday eco products, educational material, corporate kits and field equipment for forest and wildlife management — at one stop. Choose an item and enquire; we reply with availability and a quote."
-        image="/images/forest/native-sapling-with-stake-drip-line" imageAlt="A native sapling with a stake beside a drip line" />
+      <PageHero crumbs={crumbs} short eyebrow="Products & eco catalogue" title="Small swaps that carry a big message."
+        intro="Everyday eco products, educational material, corporate kits and field equipment, at one stop. Choose an item and enquire."
+        image="/images/nature/native-seedlings-nursery-pots" imageAlt="Young seedlings growing in nursery pots" />
 
-      <section className="section section--light" style={{ paddingTop: 60 }}>
+      <section className="section">
         <div className="container">
           <div className="catalogue-tools">
-            <div className="filter-bar" style={{ margin: 0 }} role="group" aria-label="Filter by category">
-              <button aria-pressed={cat === "all"} onClick={() => choose("all")}>All ({products.length})</button>
+            <div className="filter-bar" role="group" aria-label="Filter by category">
+              <button aria-pressed={cat === "all"} onClick={() => choose("all")}>All <span>{products.length}</span></button>
               {categories.map((c) => (
                 <button key={c.id} aria-pressed={cat === c.id} onClick={() => choose(c.id)}>
-                  {c.name} ({products.filter((p) => p.category === c.id).length})
+                  {c.name} <span>{products.filter((p) => p.category === c.id).length}</span>
                 </button>
               ))}
             </div>
             <div className="search-box">
               <IconSearch />
               <label htmlFor="product-search" className="sr-only">Search products</label>
-              <input id="product-search" type="search" placeholder="Search products…" value={q} onChange={(e) => setQ(e.target.value)} />
+              <input id="product-search" type="search" placeholder="Search products" value={q} onChange={(e) => setQ(e.target.value)} />
             </div>
           </div>
 
-          {current && <Reveal as="p" className="muted" key={current.id} style={{ maxWidth: "70ch", marginBottom: 28 }}>{current.text}</Reveal>}
+          {current && <p className="lead catalogue-intro" key={current.id}>{current.text}</p>}
 
           <p className="sr-only" aria-live="polite">{list.length} products shown</p>
           {list.length ? (
@@ -83,13 +82,13 @@ export default function Products() {
           ) : (
             <div className="empty-state">
               <p>No products match “{q}”.</p>
-              <a className="btn btn--dark" href={whatsappLink(`Hello EcoTree Logics, do you supply ${q}?`)} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
+              <a className="btn btn--whatsapp" href={whatsappLink(`Hello EcoTree Logics, do you supply ${q}?`)} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
             </div>
           )}
-          <p className="note" style={{ marginTop: 40 }}>This is an enquiry catalogue. Prices, availability and specifications are shared on enquiry. Product photographs are being added.</p>
+          <p className="note" style={{ marginTop: 36 }}>This is an enquiry catalogue. Prices, availability and specifications are shared on enquiry. Product photographs are being added.</p>
         </div>
       </section>
-      <CtaBand title="Need a custom kit for an event or CSR drive?" text="Tell us the occasion, quantity and date. We will put together eco products, educational material and learning-and-play items to suit." />
+      <CtaBand title="Need a custom kit?" text="Tell us the occasion, quantity and date. We will put together eco products, educational material and learning-and-play items to suit." href="/contact/?type=product" label="Send a product enquiry" />
     </>
   );
 }

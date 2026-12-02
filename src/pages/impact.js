@@ -1,67 +1,66 @@
-/** Our Impact — the environmental impact dashboard (slides 2, 20, 21). */
+/** Impact — the dashboard of reported figures, field work, a before/after and the national context (with sources). */
 import Seo from "@/components/Seo";
 import PageHero from "@/components/PageHero";
-import Counter from "@/components/Counter";
+import SectionHead from "@/components/SectionHead";
 import BeforeAfter from "@/components/BeforeAfter";
-import { Reveal, SplitWords } from "@/components/Reveal";
-import ImpactNumbers from "@/sections/ImpactNumbers";
+import Counter from "@/components/Counter";
+import { Reveal } from "@/components/Reveal";
+import ImpactDashboard from "@/sections/ImpactDashboard";
 import CtaBand from "@/sections/CtaBand";
 import { problemStats, problemClosing } from "@/data/company";
-import { infrastructure } from "@/data/projects";
 import { pageSeo } from "@/data/seo";
 import { breadcrumbSchema } from "@/utils/schema";
 
-const crumbs = [{ label: "Home", href: "/" }, { label: "Our Impact", href: "/impact/" }];
+const crumbs = [{ label: "Home", href: "/" }, { label: "Impact", href: "/impact/" }];
+
+/* Bars are drawn only where the published figure is itself a share of a whole. */
+const BARS = {
+  0: { pct: 29.7, caption: "29.7% of land under degradation" },
+  1: { pct: (751 / 6746) * 100, caption: "751 of 6,746 assessment units" },
+  2: { pct: (25.17 / 33.33) * 100, caption: "25.17% against a one-third goal", goal: true },
+};
 
 export default function Impact() {
   return (
     <>
       <Seo title={pageSeo.impact.title} description={pageSeo.impact.description} path="/impact/" schema={breadcrumbSchema(crumbs)} />
-      <PageHero crumbs={crumbs} eyebrow="Our impact" title="The numbers on the ground"
-        intro="Every number we report is labelled: target, estimate, completed output or independently verified. Survival, not saplings planted, is the measure."
+      <PageHero crumbs={crumbs} eyebrow="Impact" title="The numbers on the ground."
+        intro="Survival, not saplings planted, is the measure. Every number we report is labelled: target, estimate, completed output or independently verified."
         image="/images/forest/aerial-view-native-plantation-trenches" imageAlt="Aerial view of young native trees on a restored plantation" />
 
-      <ImpactNumbers heading={false} showLink={false} />
+      <ImpactDashboard heading={false} showLink={false} />
 
       <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <Reveal as="p" className="eyebrow">Field implementation</Reveal>
-            <SplitWords as="h2" text="Six kinds of work, completed on the ground" />
-          </div>
-          <div className="grid grid-3">
-            {infrastructure.map((it, i) => (
-              <Reveal className="card" key={it.title} delay={(i % 3) * 0.08}>
-                <span className="figure-label">Status: {it.status}</span>
-                <h3 style={{ marginTop: 16 }}>{it.title}</h3>
-                <p className="muted" style={{ margin: 0 }}>{it.purpose}</p>
-              </Reveal>
-            ))}
-          </div>
-          <div className="split" style={{ marginTop: 80 }}>
-            <BeforeAfter before="/images/projects/nursery-site-before.webp" after="/images/projects/nursery-site-after-shade-net.webp"
-              beforeAlt="Nursery site before work" afterAlt="Completed shade-net nursery on the same site" />
-            <div>
-              <p className="eyebrow">Transformation</p>
-              <h3 style={{ fontSize: "var(--fs-h2)" }}>A nursery site, before and after</h3>
-              <p className="muted">Drag to compare. Nursery development raises the native planting stock that restoration depends on.</p>
-            </div>
+        <div className="container split">
+          <BeforeAfter before="/images/projects/nursery-site-before.webp" after="/images/projects/nursery-site-after-shade-net.webp"
+            beforeAlt="Nursery site before work" afterAlt="Completed shade-net nursery on the same site" />
+          <div>
+            <SectionHead eyebrow="Transformation" title="A nursery site, before and after."
+              intro="Drag to compare. Nursery development raises the native planting stock that restoration depends on." />
           </div>
         </div>
       </section>
 
-      <section className="section section--night">
+      <section className="section section--stone">
         <div className="container">
-          <div className="section-head">
-            <Reveal as="p" className="eyebrow">Why it matters</Reveal>
-            <SplitWords as="h2" text="The targets are national. The delivery is local." />
+          <SectionHead eyebrow="Why it matters" title="The targets are national. The delivery is local." intro={problemClosing} />
+          <div className="context">
+            {problemStats.map((s, i) => {
+              const bar = BARS[i];
+              return (
+                <Reveal className="context__card" key={i} delay={i * 0.07}>
+                  <Counter value={s.value} decimals={s.decimals} suffix={s.suffix} display={s.display} className="context__num" />
+                  <p>{s.text}</p>
+                  {bar && (
+                    <div className={`meter ${bar.goal ? "meter--goal" : ""}`} role="img" aria-label={bar.caption}>
+                      <span style={{ "--w": `${Math.min(bar.pct, 100)}%` }} />
+                    </div>
+                  )}
+                  <small>Source: {s.source}</small>
+                </Reveal>
+              );
+            })}
           </div>
-          <div className="grid grid-4">
-            {problemStats.map((s, i) => (
-              <Reveal key={i} delay={i * 0.08}><Counter value={s.value} decimals={s.decimals} suffix={s.suffix} display={s.display} label={s.text} source={s.source} /></Reveal>
-            ))}
-          </div>
-          <Reveal as="p" className="lead muted" style={{ marginTop: 40 }}>{problemClosing}</Reveal>
         </div>
       </section>
       <CtaBand />

@@ -2,10 +2,10 @@
 
 **EcoTree Logics Private Limited** · *Ecological Intelligence. Practical Restoration. Lasting Impact.*
 
-A multi-page corporate website with a cinematic, scroll-driven homepage, built with the Scroll Site Generator approach:
+A multi-page corporate website with an immersive, minimal homepage:
 
-- a full-screen cinematic brand-film hero
-- real drone footage that "plays" as you scroll
+- a live 3D hero: a procedurally grown tree with swaying leaves, fireflies and a topographic ground (Three.js, no model files)
+- nine short homepage sections: hero, about, services, impact dashboard, explore nature, approach, initiatives, join, footer
 - an interactive ridge-to-valley water model
 - 18 content pages, 25 product pages, galleries and the EcoBot chatbot
 
@@ -36,7 +36,7 @@ The site is built as plain static files (HTML, CSS and JS). The same code runs i
 
 | Page | Address |
 |---|---|
-| Home (brand-film hero + scroll film) | `/` |
+| Home (3D hero + short story sections) | `/` |
 | About Us | `/about/` |
 | Our Capabilities | `/capabilities/` |
 | 8 capability pages (one shared template) | `/capabilities/restoration-afforestation/`, `/conservation-engineering-water/`, `/biodiversity-habitats/`, `/nature-education-interpretation/`, `/carbon-sustainability-consultancy/`, `/digital-technology/`, `/nature-experiences-learning-play/`, `/field-equipment-eco-products/` |
@@ -55,13 +55,12 @@ ecotree-logics/
 ├── public/                  files served as-is
 │   ├── images/              logo/ forest/ projects/ products/ gallery/ og/   (optimised WebP)
 │   ├── videos/              compressed drone videos + poster images
-│   ├── frames/              scroll-film frames (restore/, evidence/)
 │   ├── favicon/  favicon.ico  site.webmanifest
 │   ├── api/contact.php      form handler (runs on Hostinger)
 │   └── .htaccess            HTTPS, clean URLs, caching, 404 (Hostinger)
 ├── src/
 │   ├── pages/               one file per page (Next.js routes)
-│   ├── sections/            big page blocks (hero, film chapters, galleries…)
+│   ├── sections/            big page blocks (hero, impact dashboard, galleries…)
 │   ├── components/          small reusable parts (header, footer, form, counters…)
 │   ├── animations/          frame scrubber, smooth scroll, reveal hooks
 │   ├── chatbot/             EcoBot: EcoBot.jsx (look) · engine.js (logic) · knowledge.js (answers)
@@ -69,7 +68,7 @@ ecotree-logics/
 │   ├── styles/              tokens.css (colours/fonts) · globals.css · components.css · home.css
 │   └── utils/               schema.js (Google structured data) · links.js (WhatsApp/email)
 ├── scripts/
-│   ├── prepare-media.py     turns raw photos/videos into web files and scroll frames
+│   ├── prepare-media.py     turns raw photos/videos into web files
 │   └── generate-sitemap.mjs writes sitemap.xml + robots.txt after each build
 ├── .github/workflows/
 │   ├── deploy-hostinger.yml      automatic upload to Hostinger (skips until FTP secrets are added)
@@ -78,7 +77,7 @@ ecotree-logics/
 ├── .env.example  .gitignore  package.json  next.config.mjs
 ```
 
-**Stack:** Next.js 15 (static export), React 19, GSAP + ScrollTrigger, Lenis, and plain CSS. Fonts (Fraunces and Manrope) are self-hosted, so the site makes no Google Fonts calls.
+**Stack:** Next.js 15 (static export), React 19, GSAP + ScrollTrigger, Lenis, Three.js (homepage hero only, loaded on demand) and plain CSS. Fonts (Sora and Manrope) are self-hosted, so the site makes no Google Fonts calls.
 
 ---
 
@@ -89,7 +88,7 @@ You need **Node.js 20 or newer** (from nodejs.org, LTS) installed once.
 ### Easiest: double-click
 Double-click **`Open Website.bat`** in the project folder. It installs the libraries the first time, builds your latest version, and opens **http://localhost:4000** in your browser. Close the black window to stop it.
 
-> **Why not just double-click `out/index.html`?** Browsers block a website opened straight from a folder (`file://…`): the hero film, scroll film, page links and forms don't work there. The site must be opened through a small local web server. `Open Website.bat` and `npm run preview` start one for you.
+> **Why not just double-click `out/index.html`?** Browsers block a website opened straight from a folder (`file://…`): the 3D hero, page links and forms don't work there. The site must be opened through a small local web server. `Open Website.bat` and `npm run preview` start one for you.
 
 ### While editing (VS Code)
 
@@ -125,7 +124,9 @@ All content lives in **`src/data/`**. You rarely need to touch the components.
 | Page titles and Google descriptions | `src/data/seo.js` |
 | Menu links | `src/data/navigation.js` |
 | Colours, fonts, spacing | `src/styles/tokens.css` |
-| Homepage film captions | `src/pages/index.js` (look for `captions={[ … ]}`) |
+| Homepage sections and headings | `src/pages/index.js` and `src/sections/` |
+| "Explore nature" stories and the 4-step approach | `src/data/nature.js` |
+| The 3D hero scene | `src/three/HeroScene.js` |
 
 **File paths in code:** write image, video and file paths from the root (`"/images/..."`). In data files that's all you need. If you add a *new* `<img>`, `<video>` or `fetch()` in a component, wrap the path in `asset(...)` from `src/utils/asset.js`, so it also works in the GitHub Pages sub-folder. `<Link href="/about/">` links don't need it.
 
@@ -147,17 +148,9 @@ All content lives in **`src/data/`**. You rarely need to touch the components.
 ### Videos
 - **Short clips:** put the original in `media-source/videos/`, add it to `VIDEOS` in `prepare-media.py`, run `python3 scripts/prepare-media.py videos` (needs ffmpeg) and add an entry to `videos` in `media.js`. The script compresses to 540p and makes a poster image.
 - **Long films:** upload to YouTube and add `{ youtube: "VIDEO_ID", title, caption }` to `videos`. Don't put very large files in the website.
-- **Homepage scroll film:** chapters are listed in `FILM` in `prepare-media.py`, given as start and end seconds. After changing them, run `python3 scripts/prepare-media.py frames`.
 
-### Homepage hero film
-The original is `homepage.mp4` in the project folder (kept out of GitHub; too large). To replace the film, put the new file there and run, from the project folder:
-```bash
-ffmpeg -i homepage.mp4 -an -c:v libx264 -preset slower -crf 28 -pix_fmt yuv420p -vf "scale=1920:-2" -movflags +faststart public/videos/homepage-hero-1080.mp4
-ffmpeg -i homepage.mp4 -an -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -vf "scale=960:-2" -movflags +faststart public/videos/homepage-hero-540.mp4
-ffmpeg -ss 1.2 -i homepage.mp4 -frames:v 1 -vf "scale=1920:-2" -quality 66 public/videos/homepage-hero-poster.webp
-ffmpeg -ss 1.2 -i homepage.mp4 -frames:v 1 -vf "scale=960:-2" -quality 66 public/videos/homepage-hero-poster-sm.webp
-```
-`-ss 1.2` is the second the poster is taken from. Pick a frame that isn't a plain white title card, and set the same number as `POSTER_TIME` in `HeroFilm.jsx`.
+### Homepage 3D hero
+The hero is drawn live by `src/three/HeroScene.js` (no video or 3D model to download). Three.js loads only after the page text has appeared. Rendering pauses when the hero is off-screen; phones and low-power devices get a lighter version; reduced-motion visitors see one still frame; browsers without WebGL see the photo `public/images/nature/misty-forest-valley.webp`.
 
 ### Products
 Open `src/data/products.js`. The instructions are at the top of the file:
@@ -291,7 +284,7 @@ GitHub Pages hosts the same site free at `https://<your-username>.github.io/<rep
 2. GitHub → your repo → **Settings → Pages** → *Build and deployment* → Source: **GitHub Actions**.
 3. Push to `main`, or go to Actions → *Deploy to GitHub Pages* → **Run workflow**. After 2–3 minutes, the Actions run shows the live link.
 
-The workflow `.github/workflows/deploy-github-pages.yml` detects the `/<repo-name>/` sub-folder automatically and builds the site for it. Images, videos, the scroll film and links all work there. Nothing needs editing.
+The workflow `.github/workflows/deploy-github-pages.yml` detects the `/<repo-name>/` sub-folder automatically and builds the site for it. Images, videos, the 3D hero and links all work there. Nothing needs editing.
 
 **Good to know:**
 - **Contact form:** GitHub Pages can't run PHP. Visitors there see the email/WhatsApp fallback. To make the form send from GitHub Pages too, get a free key at web3forms.com, then add repository **variables** (Settings → Secrets and variables → Actions → *Variables*): `NEXT_PUBLIC_FORM_PROVIDER` = `web3forms` and `NEXT_PUBLIC_WEB3FORMS_KEY` = your key.
@@ -305,7 +298,7 @@ The workflow `.github/workflows/deploy-github-pages.yml` detects the `/<repo-nam
 
 These are clearly marked on the site, not filled with invented content:
 
-- **Product photos** for all 25 catalogue items. Cards currently show "Photo coming soon".
+- **Product photos** for all 25 catalogue items. Cards currently show a designed art tile in the category colour.
 - **GALMOBILE vehicle image**, with the manufacturer's permission, and confirmation of EcoTree Logics' supply arrangement.
 - **Figure labels** for the project numbers. The presentation says each number is labelled *target / estimate / completed output / independently verified*. Set `figureLabel` in `projects.js`; it currently reads "Reported project figures".
 - **DJI_0192 drone video:** which site does it show? Once confirmed, set its `project` in `media.js` so it appears on that project page. Currently it is used only as general footage.
@@ -315,5 +308,5 @@ These are clearly marked on the site, not filled with invented content:
 - **`FROM_EMAIL`** mailbox for the contact form (see section 7).
 
 ### Notes on the visuals
-- **Homepage hero film** (`src/sections/home/HeroFilm.jsx`): your brand film fills the screen with nothing laid over it. It opens from an inset window and recedes into a rounded card as you scroll. On portrait phones the whole film is shown over a blurred glow of itself, so its captions are never cut. A pause button and progress line sit at the bottom. The poster image appears instantly and stays as the fallback. Reduced-motion and data-saver visitors see the poster only. The page headline stays in the code as a hidden H1 for Google and screen readers.
-- The scroll film uses **your real drone footage** (Gabion.mp4 and DJI_0192.MP4), not AI-generated video. AI-generated stills or clips can be added later through the Scroll Site Generator's Higgsfield pipeline if a key is configured. Label any such footage as illustrative.
+- **3D hero** (`src/sections/home/Hero.jsx` + `src/three/HeroScene.js`): a seeded, procedurally grown tree. Change the seed in `createHeroScene` for a different tree shape.
+- **Illustrative nature photos** in `public/images/nature/` come from Unsplash (Unsplash License) and are captioned "Illustrative photo" on the site, so they are never mistaken for project photographs. Replace them with field photos at any time (`src/data/nature.js`).

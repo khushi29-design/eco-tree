@@ -1,18 +1,41 @@
-/** About Us — problem, purpose, philosophy, method, engagement models and clients (slides 2–5, 15–17, 22). */
+/** About Us — purpose, the problem we solve, what the name means, how we work and who we serve. */
+import { useState } from "react";
 import Seo from "@/components/Seo";
 import PageHero from "@/components/PageHero";
+import SectionHead from "@/components/SectionHead";
 import MethodCircle from "@/components/MethodCircle";
-import Counter from "@/components/Counter";
 import Img from "@/components/Img";
-import { Reveal, SplitWords } from "@/components/Reveal";
-import Philosophy from "@/sections/Philosophy";
-import WhyUs from "@/sections/WhyUs";
+import { Reveal } from "@/components/Reveal";
 import CtaBand from "@/sections/CtaBand";
 import { pageSeo } from "@/data/seo";
-import { company, problemStats, problemClosing, rootCauses, rootCauseThread, fourDisciplines, uniqueClosing, engagementModels, engagementNote, clients } from "@/data/company";
+import { company, rootCauses, rootCauseThread, philosophy, fourDisciplines, uniqueClosing, clients } from "@/data/company";
 import { breadcrumbSchema, articleSchema } from "@/utils/schema";
 
-const crumbs = [{ label: "Home", href: "/" }, { label: "About Us", href: "/about/" }];
+const crumbs = [{ label: "Home", href: "/" }, { label: "About", href: "/about/" }];
+
+function NameMeaning() {
+  const [tab, setTab] = useState(0);
+  const g = philosophy[tab];
+  return (
+    <div className="name-meaning">
+      <div className="name-tabs" role="tablist" aria-label="What the name stands for">
+        {philosophy.map((p, i) => (
+          <button key={p.word} role="tab" id={`name-tab-${i}`} aria-selected={tab === i} aria-controls="name-panel" onClick={() => setTab(i)}>
+            <strong>{p.word}</strong><small>{p.label}</small>
+          </button>
+        ))}
+      </div>
+      <div className="name-panel" role="tabpanel" id="name-panel" aria-labelledby={`name-tab-${tab}`} key={tab}>
+        {g.items.map((it, i) => (
+          <div className="name-item" key={it.title} style={{ "--i": i }}>
+            <span className="name-item__letter" aria-hidden="true">{it.letter}</span>
+            <div><h3>{it.title}</h3><p>{it.text}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function About() {
   return (
@@ -23,99 +46,70 @@ export default function About() {
       <PageHero crumbs={crumbs} eyebrow="About EcoTree Logics" title={company.belief} intro={company.positioning}
         image="/images/forest/sunset-over-restored-plantation-nagpur" imageAlt="Sunset over a restored native plantation near Nagpur" />
 
+      {/* Purpose */}
       <section className="section">
         <div className="container split">
           <div>
-            <Reveal as="p" className="eyebrow">Natural security</Reveal>
-            <SplitWords as="h2" text="What a community, an industry or a city depends on" />
-            <Reveal as="p" className="lead muted">{company.naturalSecurity}</Reveal>
-            <div className="grid grid-2" style={{ marginTop: 34 }}>
-              <Reveal><h3 style={{ color: "var(--gold)" }}>Vision</h3><p className="muted">{company.vision}</p></Reveal>
-              <Reveal delay={0.1}><h3 style={{ color: "var(--gold)" }}>Mission</h3><p className="muted">{company.mission}</p></Reveal>
+            <SectionHead eyebrow="Natural security" title="What a community, an industry or a city depends on." intro={company.naturalSecurity} />
+            <div className="vm-grid">
+              <Reveal className="vm-card"><span className="chip">Vision</span><p>{company.vision}</p></Reveal>
+              <Reveal className="vm-card" delay={0.1}><span className="chip chip--gold">Mission</span><p>{company.mission}</p></Reveal>
             </div>
           </div>
-          <Reveal variant="scale" className="feature-photo mask-arch">
-            <Img src="/images/gallery/volunteers-building-gabion-structure" alt="Volunteers building a stone gabion structure on a restoration site" />
+          <Reveal variant="img" className="frame about-photo">
+            <Img src="/images/gallery/volunteers-building-gabion-structure" alt="Volunteers building a stone gabion structure on a restoration site" sizes="(max-width: 900px) 100vw, 45vw" />
           </Reveal>
         </div>
       </section>
 
-      <section className="section section--night">
+      {/* The problem behind the problem */}
+      <section className="section section--stone">
         <div className="container">
-          <div className="section-head">
-            <Reveal as="p" className="eyebrow">The problem</Reveal>
-            <SplitWords as="h2" text="India's natural infrastructure is running a deficit" />
-          </div>
-          <div className="grid grid-4">
-            {problemStats.map((s, i) => (
-              <Reveal key={i} delay={i * 0.08}><Counter value={s.value} decimals={s.decimals} suffix={s.suffix} display={s.display} label={s.text} source={s.source} /></Reveal>
-            ))}
-          </div>
-          <Reveal as="p" className="lead" style={{ marginTop: 50 }}>{problemClosing}</Reveal>
-          <div className="grid grid-2" style={{ marginTop: 60 }}>
-            {rootCauses.map((r) => (
-              <Reveal className="card" key={r.reported}>
-                <p className="eyebrow" style={{ marginBottom: 8 }}>What gets reported</p>
-                <h3>{r.reported}</h3>
-                <p className="muted" style={{ margin: 0 }}><strong style={{ color: "var(--gold)" }}>Root cause: </strong>{r.cause}</p>
+          <SectionHead eyebrow="Why we exist" title="The problem behind the problem." intro={rootCauseThread} />
+          <div className="causes">
+            {rootCauses.map((r, i) => (
+              <Reveal className="cause" key={r.reported} delay={(i % 2) * 0.08}>
+                <p className="cause__reported">{r.reported}</p>
+                <p className="cause__root"><span>Root cause</span>{r.cause}</p>
               </Reveal>
             ))}
           </div>
-          <Reveal as="p" style={{ marginTop: 26, fontStyle: "italic", color: "var(--gold)" }}>{rootCauseThread}</Reveal>
         </div>
       </section>
 
-      <Philosophy />
-
-      <section className="section" id="method">
+      {/* Name */}
+      <section className="section">
         <div className="container">
-          <div className="section-head">
-            <Reveal as="p" className="eyebrow">How we work</Reveal>
-            <SplitWords as="h2" text="A closed loop, not a straight line" />
-            <Reveal as="p" className="muted">Eight steps of an engagement — assess, design, implement, interpret, monitor, then learn and adapt.</Reveal>
-          </div>
+          <SectionHead eyebrow="What's in a name" title="ECO · TREE · LOGICS" intro="What we do, how we work, and why it matters for the years ahead." />
+          <NameMeaning />
+        </div>
+      </section>
+
+      {/* Method */}
+      <section className="section section--dark" id="method">
+        <div className="container">
+          <SectionHead eyebrow="How we work" title="A closed loop, not a straight line."
+            intro="Eight steps in every engagement: assess, design, implement, interpret, monitor, then learn and adapt." />
           <MethodCircle />
         </div>
       </section>
 
-      <WhyUs />
-
+      {/* Disciplines + clients */}
       <section className="section">
         <div className="container">
-          <div className="section-head">
-            <Reveal as="p" className="eyebrow">Why we are unique</Reveal>
-            <SplitWords as="h2" text="Four disciplines rarely contracted together" />
-          </div>
+          <SectionHead eyebrow="Why we are different" title="Four disciplines, rarely contracted together." intro={uniqueClosing} />
           <div className="grid grid-4">
             {fourDisciplines.map((d, i) => (
-              <Reveal className="card" key={d.name} delay={i * 0.08}>
-                <h3 style={{ fontSize: "2rem", color: "var(--gold)" }}>{d.name}</h3>
-                <p className="muted">{d.text}</p>
+              <Reveal className="discipline-card" key={d.name} delay={i * 0.07}>
+                <span className="discipline-card__num">0{i + 1}</span>
+                <h3>{d.name}</h3>
+                <p>{d.text}</p>
               </Reveal>
             ))}
           </div>
-          <Reveal as="p" className="lead" style={{ marginTop: 40 }}>{uniqueClosing}</Reveal>
-        </div>
-      </section>
-
-      <section className="section section--light">
-        <div className="container">
-          <div className="section-head">
-            <Reveal as="p" className="eyebrow">Engagement models</Reveal>
-            <SplitWords as="h2" text="Engage us for one stage, or for the whole journey" />
-          </div>
-          <div className="engage-grid">
-            {engagementModels.map((m, i) => (
-              <Reveal className="engage-col" key={m.name} delay={i * 0.06}>
-                <h3>{m.name}</h3>
-                <ul>{m.items.map((it) => <li key={it}>{it}</li>)}</ul>
-              </Reveal>
-            ))}
-          </div>
-          <p className="note" style={{ marginTop: 18 }}>{engagementNote}</p>
-          <div style={{ marginTop: 60 }}>
-            <Reveal as="h3" style={{ fontSize: "var(--fs-h3)", marginBottom: 20 }}>Who we serve</Reveal>
-            <ul className="pill-list">{clients.map((c) => <li key={c}>{c}</li>)}</ul>
+          <div className="serve">
+            <Reveal as="h3">Who we work with</Reveal>
+            <Reveal delay={0.1}><ul className="pill-list">{clients.map((c) => <li key={c}>{c}</li>)}</ul></Reveal>
           </div>
         </div>
       </section>

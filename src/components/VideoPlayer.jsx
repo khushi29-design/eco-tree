@@ -4,6 +4,7 @@
  */
 import { useRef, useState } from "react";
 import { asset } from "@/utils/asset";
+import { IconPlay } from "./Icons";
 
 export default function VideoPlayer({ file, youtube, title, caption, duration }) {
   const [playing, setPlaying] = useState(false);
@@ -43,7 +44,7 @@ export default function VideoPlayer({ file, youtube, title, caption, duration })
         )}
         {!playing && (
           <button className="play" onClick={start} aria-label={`Play video: ${title}`}>
-            <span aria-hidden="true">▶</span>
+            <span aria-hidden="true"><IconPlay width="26" height="26" /></span>
           </button>
         )}
       </div>

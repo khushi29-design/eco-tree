@@ -2,6 +2,7 @@
  * capabilities.js — the eight capabilities (slide 6) and their detail pages.
  *
  * Every capability page answers five questions, in this order:
+ * `oneLine` is the one-sentence summary used on cards.
  *   whatItIs · whyItMatters · provides (what EcoTree Logics provides) · benefits · enquiry (handled by the shared form)
  *
  * `feature` picks a special interactive block for that page (see src/sections/CapabilityFeature.jsx):
@@ -13,6 +14,7 @@
 export const capabilities = [
   {
     slug: "restoration-afforestation",
+    oneLine: "Native forests planted, protected and cared for until they stand on their own.",
     letter: "A",
     title: "Restoration & Afforestation",
     short: "Native plantation, degraded-land rehabilitation, mini-forests, nursery planning, drip irrigation, maintenance",
@@ -42,6 +44,7 @@ export const capabilities = [
   },
   {
     slug: "conservation-engineering-water",
+    oneLine: "Rain slowed, sunk and stored where it falls, from ridge to valley.",
     letter: "B",
     title: "Conservation Engineering & Water",
     short: "Rainwater harvesting, recharge wells and pits, check dams, gabions, bunds, ponds, stream and bank work",
@@ -71,6 +74,7 @@ export const capabilities = [
   },
   {
     slug: "biodiversity-habitats",
+    oneLine: "Baselines, microhabitats and parks for rare and threatened plants.",
     letter: "C",
     title: "Biodiversity & Habitats",
     short: "Baseline studies, microhabitats, butterfly and firefly gardens, RET plant conservation parks",
@@ -100,6 +104,7 @@ export const capabilities = [
   },
   {
     slug: "nature-education-interpretation",
+    oneLine: "Trails, QR signage and learning material that help people read a landscape.",
     letter: "D",
     title: "Nature Education & Interpretation",
     short: "Interpretation centres, field journals, activity books, QR-enabled signage",
@@ -128,6 +133,7 @@ export const capabilities = [
   },
   {
     slug: "carbon-sustainability-consultancy",
+    oneLine: "Carbon-stock and footprint estimates, with stated methods.",
     letter: "E",
     title: "Carbon & Sustainability Consultancy",
     short: "Carbon-stock and footprint assessment, green-asset inventories, nature-positive planning",
@@ -159,6 +165,7 @@ export const capabilities = [
   },
   {
     slug: "digital-technology",
+    oneLine: "Biodiversity websites and species QR systems that outlast the visit.",
     letter: "F",
     title: "Digital Technology",
     short: "Biodiversity websites, species QR systems, digital content, eco-centre design support",
@@ -186,6 +193,7 @@ export const capabilities = [
   },
   {
     slug: "nature-experiences-learning-play",
+    oneLine: "Trails, safaris and excursions with a clear learning outcome.",
     letter: "G",
     title: "Nature Experiences & Learning Play",
     short: "Trails, forest hikes, safaris, corporate outings, field excursions, educational games",
@@ -215,6 +223,7 @@ export const capabilities = [
   },
   {
     slug: "field-equipment-eco-products",
+    oneLine: "Field gear, water purification and eco products at one stop.",
     letter: "H",
     title: "Field Equipment & Eco Products",
     short: "Field gear, uniforms, GPS, drones, water purification, eco-friendly products and kits",

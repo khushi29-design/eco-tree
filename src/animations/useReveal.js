@@ -13,7 +13,8 @@ export function useReveal({ threshold = 0.18, once = true } = {}) {
     if (typeof IntersectionObserver === "undefined") { el.classList.add("is-in"); return; }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        // in view, or already scrolled past (fast jumps, anchor links): show it
+        if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
           el.classList.add("is-in");
           if (once) io.disconnect();
         } else if (!once) {

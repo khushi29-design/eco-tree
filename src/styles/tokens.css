@@ -1,48 +1,63 @@
 /* =========================================================================
    tokens.css — the EcoTree Logics design system.
-   Change a colour or size here and it updates across the whole website.
+   Change a colour, size or timing here and it updates across the whole website.
    ========================================================================= */
 :root {
-  /* Brand palette */
-  --forest-deep: #102a20;   /* Deep Forest Green — main dark background */
-  --forest: #254c35;        /* Nature Green */
-  --emerald: #176b4b;       /* Emerald — buttons, highlights on light backgrounds */
-  --leaf: #c5d9a5;          /* Leaf Green — accents on dark backgrounds */
-  --gold: #d7b879;          /* Earth Gold — premium accent */
-  --warm-white: #f5f4ec;    /* Warm White — light sections, text on dark */
+  /* ---- Palette ---- */
+  --night: #0b1711;          /* dark background (hero, impact, footer) */
+  --night-2: #10221a;        /* raised surfaces on dark */
+  --forest: #123d2a;         /* Deep Forest Green — brand */
+  --green: #2e8b57;          /* Natural Green — actions on light */
+  --green-deep: #1f6b42;
+  --sage: #a8c3a0;           /* Soft Sage — accents on dark */
+  --mint: #d4ead0;
+  --paper: #f7f8f2;          /* Warm Off-White — main light background */
+  --stone: #eceee4;          /* alternate light section */
+  --sand: #e4dccd;
+  --earth: #8a6b4f;          /* Earth Brown */
+  --gold: #d5b879;           /* Subtle Gold accent */
+  --gold-soft: #e9d7ad;
 
-  /* Derived tones */
-  --forest-night: #0a1c15;
-  --forest-line: rgba(197, 217, 165, 0.16);
-  --ink: #13261d;           /* body text on light backgrounds */
-  --ink-soft: #3f5348;
-  --cream-soft: rgba(245, 244, 236, 0.72); /* secondary text on dark */
-  --cream-faint: rgba(245, 244, 236, 0.5);
-  --paper: #ecebe0;
-  --glass: rgba(16, 42, 32, 0.55);
+  --ink: #0f1f17;            /* text on light */
+  --ink-2: #4a5a50;          /* secondary text on light */
+  --ink-3: #6f7d74;
+  --line: rgba(15, 31, 23, 0.1);
+  --line-strong: rgba(15, 31, 23, 0.18);
 
-  /* Typography */
-  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --on-dark: #f3f5ee;        /* text on dark */
+  --on-dark-2: rgba(243, 245, 238, 0.7);
+  --on-dark-3: rgba(243, 245, 238, 0.48);
+  --line-dark: rgba(243, 245, 238, 0.12);
+
+  /* ---- Typography ---- */
+  --font-display: "Sora Variable", "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --fs-mega: clamp(2.8rem, 8vw, 7.5rem);
-  --fs-h1: clamp(2.4rem, 5.6vw, 5rem);
-  --fs-h2: clamp(1.9rem, 4vw, 3.4rem);
-  --fs-h3: clamp(1.25rem, 2vw, 1.6rem);
-  --fs-lead: clamp(1.08rem, 1.5vw, 1.32rem);
-  --fs-body: 1.02rem;
-  --fs-small: 0.88rem;
-  --fs-eyebrow: 0.76rem;
+  --fs-display: clamp(2.6rem, 6.4vw, 5.6rem);
+  --fs-h1: clamp(2.3rem, 5vw, 4.2rem);
+  --fs-h2: clamp(1.9rem, 3.6vw, 3.1rem);
+  --fs-h3: clamp(1.15rem, 1.6vw, 1.4rem);
+  --fs-lead: clamp(1.05rem, 1.35vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.74rem;
 
-  /* Layout */
-  --max: 1240px;
-  --gutter: clamp(16px, 4vw, 48px);
-  --section: clamp(80px, 12vw, 160px);
-  --radius: 18px;
+  /* ---- Layout ---- */
+  --max: 1280px;
+  --gutter: clamp(18px, 4vw, 48px);
+  --section: clamp(84px, 11vw, 150px);
+  --radius-sm: 12px;
+  --radius: 20px;
   --radius-lg: 28px;
+  --header-h: 76px;
 
-  /* Motion */
+  /* ---- Depth ---- */
+  --shadow-sm: 0 1px 2px rgba(15, 31, 23, 0.06), 0 4px 14px rgba(15, 31, 23, 0.05);
+  --shadow: 0 2px 6px rgba(15, 31, 23, 0.05), 0 18px 40px -12px rgba(15, 31, 23, 0.18);
+  --shadow-lg: 0 30px 80px -20px rgba(11, 23, 17, 0.45);
+
+  /* ---- Motion ---- */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur: 0.9s;
-  --header-h: 72px;
 }

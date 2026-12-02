@@ -1,14 +1,15 @@
 /**
  * Capability detail page — ONE template for all eight capabilities.
  * Content comes from src/data/capabilities.js; each page gets its own URL, title, description and Service schema.
- * Every page answers: what it is · why it matters · what we provide · how it benefits you · how to enquire.
+ * Order: what it is & why it matters · what we provide · benefits · special feature · enquiry.
  */
 import Link from "next/link";
 import Seo from "@/components/Seo";
 import PageHero from "@/components/PageHero";
+import SectionHead from "@/components/SectionHead";
 import EnquiryForm from "@/components/EnquiryForm";
-import Img from "@/components/Img";
 import { Reveal } from "@/components/Reveal";
+import { capabilityIcons, IconArrow, IconWhatsApp } from "@/components/Icons";
 import CapabilityFeature from "@/sections/CapabilityFeature";
 import { capabilities, getCapability } from "@/data/capabilities";
 import { breadcrumbSchema, serviceSchema } from "@/utils/schema";
@@ -17,69 +18,77 @@ import { whatsappLink } from "@/utils/links";
 export default function CapabilityPage({ slug }) {
   const c = getCapability(slug);
   const idx = capabilities.findIndex((x) => x.slug === slug);
+  const prev = capabilities[(idx - 1 + capabilities.length) % capabilities.length];
   const next = capabilities[(idx + 1) % capabilities.length];
   const path = `/capabilities/${c.slug}/`;
-  const crumbs = [{ label: "Home", href: "/" }, { label: "Capabilities", href: "/capabilities/" }, { label: c.title, href: path }];
+  const crumbs = [{ label: "Home", href: "/" }, { label: "Services", href: "/capabilities/" }, { label: c.title, href: path }];
+  const Icon = capabilityIcons[c.letter];
 
   return (
     <>
       <Seo title={`${c.seoTitle} | EcoTree Logics`} description={c.seoDescription} path={path} image={`${c.image}.webp`} imageAlt={c.imageAlt}
         schema={[breadcrumbSchema(crumbs), serviceSchema(c)]} />
-      <PageHero crumbs={crumbs} eyebrow={`Capability ${c.letter}`} title={c.title} intro={c.short + "."} image={c.image} imageAlt={c.imageAlt} letter={c.letter}>
+      <PageHero crumbs={crumbs} eyebrow={`Service ${c.letter} of ${capabilities.length}`} title={c.title} intro={c.oneLine} image={c.image} imageAlt={c.imageAlt} letter={c.letter}>
         <div className="btn-row">
-          <a className="btn btn--gold" href="#enquire">Enquire about this service <span className="arrow">→</span></a>
-          <a className="btn btn--ghost" href={whatsappLink(`Hello EcoTree Logics, I would like to know more about ${c.title}.`)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a className="btn btn--primary" href="#enquire">Enquire about this service <span className="arrow"><IconArrow /></span></a>
+          <a className="btn btn--ghost-light" href={whatsappLink(`Hello EcoTree Logics, I would like to know more about ${c.title}.`)} target="_blank" rel="noopener noreferrer"><IconWhatsApp width="18" height="18" /> WhatsApp</a>
         </div>
       </PageHero>
 
-      <section className="section section--light">
+      <section className="section">
         <div className="container">
-          <Reveal className="qa-block">
-            <div><div className="q-num">01</div><div className="q-title">What it is</div></div>
-            <p className="answer">{c.whatItIs}</p>
-          </Reveal>
-          <Reveal className="qa-block">
-            <div><div className="q-num">02</div><div className="q-title">Why it matters</div></div>
-            <p className="answer">{c.whyItMatters}</p>
-          </Reveal>
-          <Reveal className="qa-block">
-            <div><div className="q-num">03</div><div className="q-title">What EcoTree Logics provides</div></div>
-            <ul className="check-list" style={{ fontSize: "1.08rem" }}>{c.provides.map((p) => <li key={p}>{p}</li>)}</ul>
-          </Reveal>
-          <Reveal className="qa-block">
-            <div><div className="q-num">04</div><div className="q-title">How it benefits your site, organisation or community</div></div>
-            <div>
-              <ul className="check-list" style={{ fontSize: "1.08rem" }}>{c.benefits.map((p) => <li key={p}>{p}</li>)}</ul>
-              {c.disclaimer && <p className="disclaimer">{c.disclaimer}</p>}
+          <div className="qa-grid">
+            <Reveal className="qa-card">
+              <span className="qa-card__icon"><Icon /></span>
+              <h2>What it is</h2>
+              <p>{c.whatItIs}</p>
+            </Reveal>
+            <Reveal className="qa-card qa-card--accent" delay={0.1}>
+              <span className="chip chip--gold">Why it matters</span>
+              <p className="qa-card__big">{c.whyItMatters}</p>
+            </Reveal>
+          </div>
+
+          <div className="split split--top provides">
+            <SectionHead eyebrow="What we provide" title="Everything the site needs, from one team." />
+            <Reveal><ul className="check-list check-list--grid">{c.provides.map((p) => <li key={p}>{p}</li>)}</ul></Reveal>
+          </div>
+
+          <div className="benefits">
+            <Reveal as="h2" className="benefits__title">How it helps you</Reveal>
+            <div className="grid grid-3">
+              {c.benefits.map((b, i) => (
+                <Reveal className="benefit" key={b} delay={i * 0.08}>
+                  <span className="benefit__num">0{i + 1}</span>
+                  <p>{b}</p>
+                </Reveal>
+              ))}
             </div>
-          </Reveal>
-          <Reveal className="qa-block">
-            <div><div className="q-num">05</div><div className="q-title">How to enquire</div></div>
-            <p className="answer">Start with one site. Tell us what you have and what you need — we will walk it with you and propose what it needs: nothing more, nothing less. <a href="#enquire">Use the form below</a> or <a href={whatsappLink(`Hello, I am interested in ${c.title}.`)} target="_blank" rel="noopener noreferrer">WhatsApp us</a>.</p>
-          </Reveal>
+            {c.disclaimer && <p className="disclaimer">{c.disclaimer}</p>}
+          </div>
         </div>
       </section>
 
       <CapabilityFeature feature={c.feature} />
 
-      <section className="section" id="enquire">
-        <div className="container split" style={{ alignItems: "start" }}>
-          <div>
+      <section className="section section--stone" id="enquire">
+        <div className="container split split--top">
+          <div className="enquire-intro">
             <p className="eyebrow">Service enquiry</p>
-            <h2>Talk to us about {c.title.toLowerCase()}</h2>
-            <p className="muted">Scope, deliverables, budget and timeline are defined for each project.</p>
-            <Reveal className="feature-photo mask-soft" style={{ marginTop: 30, aspectRatio: "16/11" }}><Img src={c.image} alt={c.imageAlt} /></Reveal>
+            <h2>Talk to us about {c.title.toLowerCase()}.</h2>
+            <p className="lead">Start with one site. Scope, deliverables, budget and timeline are defined for each project.</p>
           </div>
           <EnquiryForm type="service" preset={c.title} />
         </div>
       </section>
 
-      <section className="section section--tight section--night">
-        <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
-          <Link href="/capabilities/" className="text-link">← All capabilities</Link>
-          <Link href={`/capabilities/${next.slug}/`} className="text-link">Next: {next.letter}. {next.title} →</Link>
+      <nav className="pager" aria-label="More services">
+        <div className="container pager__inner">
+          <Link href={`/capabilities/${prev.slug}/`} className="pager__link"><small>Previous</small>{prev.title}</Link>
+          <Link href="/capabilities/" className="pager__all">All services</Link>
+          <Link href={`/capabilities/${next.slug}/`} className="pager__link pager__link--next"><small>Next</small>{next.title}</Link>
         </div>
-      </section>
+      </nav>
     </>
   );
 }

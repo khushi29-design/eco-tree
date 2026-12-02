@@ -1,7 +1,7 @@
 /**
  * _app.js — runs on every page. Loads fonts and styles, smooth scrolling and the shared layout.
  */
-import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource-variable/sora/index.css";
 import "@fontsource-variable/manrope/index.css";
 import "@/styles/globals.css";
 import "@/styles/components.css";
